@@ -7,6 +7,7 @@ import { useRouter } from 'next/navigation';
 import { mockUser } from '@/data/mockData';
 import { motion, AnimatePresence } from 'framer-motion';
 import { privacyStorageKey, readPrivacyPreference, writePrivacyPreference } from '@/utils/privacy';
+import { clearUserSession } from '@/utils/auth';
 
 export default function Header() {
   const router = useRouter();
@@ -87,8 +88,8 @@ export default function Header() {
   };
 
   const handleLogout = () => {
-    localStorage.removeItem('user_session');
-    router.push('/login');
+    clearUserSession();
+    router.replace('/login');
   };
 
   return (

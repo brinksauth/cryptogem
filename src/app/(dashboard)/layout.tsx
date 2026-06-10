@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import Sidebar from '@/components/Sidebar';
 import Header from '@/components/Header';
 import ChatWidget from '@/components/ChatWidget';
+import { clearUserSession, readUserSession } from '@/utils/auth';
 
 export default function DashboardLayout({
   children,
@@ -16,9 +17,10 @@ export default function DashboardLayout({
 
   useEffect(() => {
     const frameId = requestAnimationFrame(() => {
-      const session = localStorage.getItem('user_session');
+      const session = readUserSession();
       if (!session) {
-        router.push('/login');
+        clearUserSession();
+        router.replace('/login');
       } else {
         setAuthorized(true);
       }

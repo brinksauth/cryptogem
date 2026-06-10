@@ -14,6 +14,7 @@ import {
   HelpCircle,
   LogOut
 } from 'lucide-react';
+import { clearUserSession } from '@/utils/auth';
 
 interface SidebarProps {
   onLogout?: () => void;
@@ -53,8 +54,8 @@ export default function Sidebar({ onLogout }: SidebarProps) {
     if (onLogout) {
       onLogout();
     } else {
-      localStorage.removeItem('user_session');
-      router.push('/login');
+      clearUserSession();
+      router.replace('/login');
     }
   };
 

@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { clearUserSession } from '@/utils/auth';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   User,
@@ -53,8 +54,8 @@ export default function SettingsPage() {
   };
 
   const handleLogout = () => {
-    localStorage.removeItem('user_session');
-    router.push('/login');
+    clearUserSession();
+    router.replace('/login');
   };
 
   return (

@@ -7,6 +7,7 @@ import { motion } from 'framer-motion';
 import { Lock, Mail, AlertCircle, Eye, EyeOff } from 'lucide-react';
 import LoginParticleBackground from '@/components/LoginParticleBackground';
 import { mockUser } from '@/data/mockData';
+import { readUserSession, writeUserSession } from '@/utils/auth';
 
 const GemIcon = (props: React.SVGProps<SVGSVGElement>) => (
   <svg
@@ -41,10 +42,14 @@ export default function LoginPage() {
         setEmail(savedEmail);
         setRememberMe(true);
       }
+
+      if (readUserSession()) {
+        router.replace('/dashboard');
+      }
     });
 
     return () => cancelAnimationFrame(frameId);
-  }, []);
+  }, [router]);
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
@@ -66,8 +71,8 @@ export default function LoginPage() {
     setTimeout(() => {
       setLoading(false);
       
-      // Save session in LocalStorage
-      localStorage.setItem('user_session', JSON.stringify({ email, isLoggedIn: true }));
+      // Save session in sessionStorage so access ends when the browser closes
+      writeUserSession(email);
       
       if (rememberMe) {
         localStorage.setItem('remembered_email', email);
